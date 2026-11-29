@@ -75,20 +75,30 @@ async function fetchNominees(
   return Promise.all(
     candidacies.map(async (candidacy) => {
       const read = { address: candidacy, abi: candidacyAbi, blockNumber } as const;
-      const [candidate, party, owner] = await Promise.all([
+      const [candidate, owner] = await Promise.all([
         publicClient.readContract({ ...read, functionName: "candidate" }),
-        publicClient.readContract({ ...read, functionName: "party" }),
         publicClient.readContract({ ...read, functionName: "owner" }),
       ]);
-      const [name, partyName] = await Promise.all([
+      const [name, party] = await Promise.all([
         publicClient.readContract({
           address: candidate,
           abi: candidateAbi,
           functionName: "name",
           blockNumber,
         }),
-        publicClient.readContract({ address: party, abi: partyAbi, functionName: "name", blockNumber }),
+        publicClient.readContract({
+          address: candidate,
+          abi: candidateAbi,
+          functionName: "party",
+          blockNumber,
+        }),
       ]);
+      const partyName = await publicClient.readContract({
+        address: party,
+        abi: partyAbi,
+        functionName: "name",
+        blockNumber,
+      });
 
       return { candidacy, candidate, name, party, partyName, owner };
     }),

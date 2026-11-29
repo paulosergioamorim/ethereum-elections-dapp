@@ -201,7 +201,6 @@ contract ElectionFactory is Ownable {
                 candidate.owner(),
                 address(election),
                 candidate,
-                party,
                 ICandidacyStatus(address(this))
             );
             candidacyOf[address(election)][address(candidate)] = candidacy;

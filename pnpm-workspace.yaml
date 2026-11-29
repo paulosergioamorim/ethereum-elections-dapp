@@ -10,3 +10,7 @@ overrides:
   underscore@<=1.13.7: ^1.13.8
   ws@>=8.0.0 <8.21.0: ^8.21.0
   zod@<4.6.6: ^4.6.6
+
+permissions:
+  hardhat:
+    skills: true

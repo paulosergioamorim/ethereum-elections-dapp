@@ -14,7 +14,6 @@ interface ICandidacyStatus {
 contract Candidacy is DonationHolder {
     address public election;
     Candidate public candidate;
-    address public party;
     ICandidacyStatus private _factory;
 
     error NominationInactive();
@@ -23,12 +22,10 @@ contract Candidacy is DonationHolder {
         address wallet,
         address _election,
         Candidate _candidate,
-        address _party,
         ICandidacyStatus factory
     ) external initializer {
         election = _election;
         candidate = _candidate;
-        party = _party;
         _factory = factory;
         _transferOwnership(wallet);
     }

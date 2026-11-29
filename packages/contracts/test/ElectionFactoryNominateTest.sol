@@ -22,7 +22,6 @@ contract ElectionFactoryNominateTest is ElectionFactoryNominationTestBase {
         assertEq(candidacy.owner(), candidate.owner());
         assertEq(candidacy.election(), address(election));
         assertEq(address(candidacy.candidate()), address(candidate));
-        assertEq(candidacy.party(), address(party));
         assertEq(address(factory.nomineeOf(address(election), address(party))), address(candidacy));
         assertEq(address(factory.candidacyOf(address(election), address(candidate))), address(candidacy));
         assertTrue(factory.candidacyIsActive(address(candidacy)));

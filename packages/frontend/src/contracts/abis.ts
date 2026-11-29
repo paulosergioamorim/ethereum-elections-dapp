@@ -2141,11 +2141,6 @@ export const candidacyAbi = [
         "type": "address"
       },
       {
-        "internalType": "address",
-        "name": "_party",
-        "type": "address"
-      },
-      {
         "internalType": "contract ICandidacyStatus",
         "name": "factory",
         "type": "address"
@@ -2159,19 +2154,6 @@ export const candidacyAbi = [
   {
     "inputs": [],
     "name": "owner",
-    "outputs": [
-      {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "party",
     "outputs": [
       {
         "internalType": "address",

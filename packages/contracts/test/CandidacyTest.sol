@@ -32,7 +32,7 @@ contract CandidacyTest is ElectionFactoryNominationTestBase {
     // critério 12
     function test_shouldRevertWhenInitializedAgain() public {
         vm.expectRevert(Initializable.InvalidInitialization.selector);
-        candidacy.initialize(address(1), address(2), candidate, address(3), ICandidacyStatus(address(factory)));
+        candidacy.initialize(address(1), address(2), candidate, ICandidacyStatus(address(factory)));
         assertEq(candidacy.owner(), wallet);
         assertEq(candidacy.election(), address(election));
     }
@@ -40,7 +40,7 @@ contract CandidacyTest is ElectionFactoryNominationTestBase {
     function test_shouldLockTheImplementation() public {
         Candidacy implementation = new Candidacy();
         vm.expectRevert(Initializable.InvalidInitialization.selector);
-        implementation.initialize(address(1), address(2), candidate, address(3), ICandidacyStatus(address(factory)));
+        implementation.initialize(address(1), address(2), candidate, ICandidacyStatus(address(factory)));
     }
 
     // critério 27

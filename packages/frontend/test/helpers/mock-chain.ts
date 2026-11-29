@@ -194,6 +194,7 @@ export function mockChain({
 
     const allNominees = nomineesNow();
     const byCandidacy = allNominees.find((nominee) => sameAddress(address, nominee.candidacy));
+    const byCandidate = allNominees.find((nominee) => sameAddress(address, nominee.candidate));
 
     switch (functionName) {
       // factory
@@ -230,8 +231,8 @@ export function mockChain({
       case "candidate":
         return byCandidacy?.candidate;
       case "party":
-        return byCandidacy
-          ? byCandidacy.party
+        return byCandidate
+          ? byCandidate.party
           : candidate
             ? (candidate.item.claimedParty ?? candidate.holder.address)
             : undefined;
