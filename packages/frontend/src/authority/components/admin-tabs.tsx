@@ -13,7 +13,7 @@ import { CreatePartyCard } from "./create-party-card";
 import { VotersCard } from "./voters-card";
 
 function TwoColumns({ children }: { children: ReactNode }) {
-  return <div className="grid items-start gap-6 lg:grid-cols-2">{children}</div>;
+  return <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">{children}</div>;
 }
 
 /** Uma aba por assunto da autoridade; a aba aberta vive na URL (`?aba=`). */

@@ -18,12 +18,41 @@ import {
   VoteCard,
 } from "@/elections";
 import { NotFound } from "@/routes/not-found";
-import { ConnectWalletNotice } from "@/wallet";
+import { ConnectWalletNotice, useWallet } from "@/wallet";
+
+function ElectionLoadError({ error, onRetry }: { error: Error; onRetry: () => void }) {
+  const notFound = error instanceof ElectionNotFoundError;
+
+  return (
+    <div className="space-y-4 py-12 text-center">
+      <EmptyState
+        icon={notFound ? SearchXIcon : TriangleAlertIcon}
+        title={notFound ? "Eleição não encontrada." : "Não foi possível ler a eleição."}
+        description={
+          notFound
+            ? "Este endereço não é de uma eleição criada por esta factory."
+            : "Confira a conexão com a rede e recarregue a página."
+        }
+      />
+      <div className="flex items-center justify-center gap-2">
+        {!notFound && (
+          <Button variant="outline" onClick={onRetry}>
+            Tentar de novo
+          </Button>
+        )}
+        <Button asChild variant="outline">
+          <Link to="/">Voltar para as eleições</Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 export function Election() {
   const { address: param } = useParams();
   const address = param && isAddress(param) ? getAddress(param) : undefined;
   const election = useElection(address);
+  const { account } = useWallet();
   // contagem e cédulas ao vivo, por eventos (só depois de confirmar que o endereço é uma eleição)
   useElectionEvents(election.data?.address);
 
@@ -41,31 +70,7 @@ export function Election() {
   }
 
   if (election.isError) {
-    const notFound = election.error instanceof ElectionNotFoundError;
-
-    return (
-      <div className="space-y-4 py-12 text-center">
-        <EmptyState
-          icon={notFound ? SearchXIcon : TriangleAlertIcon}
-          title={notFound ? "Eleição não encontrada." : "Não foi possível ler a eleição."}
-          description={
-            notFound
-              ? "Este endereço não é de uma eleição criada por esta factory."
-              : "Confira a conexão com a rede e recarregue a página."
-          }
-        />
-        <div className="flex items-center justify-center gap-2">
-          {!notFound && (
-            <Button variant="outline" onClick={() => void election.refetch()}>
-              Tentar de novo
-            </Button>
-          )}
-          <Button asChild variant="outline">
-            <Link to="/">Voltar para as eleições</Link>
-          </Button>
-        </div>
-      </div>
-    );
+    return <ElectionLoadError error={election.error} onRetry={() => void election.refetch()} />;
   }
 
   const data = election.data;
@@ -90,8 +95,9 @@ export function Election() {
 
       <ConnectWalletNotice>Conecte sua carteira para votar nesta eleição.</ConnectWalletNotice>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
-        <VoteCard election={data} />
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
+        {/* key: ao trocar de conta, o estado local do cartão (escolha e cédula enviada) é descartado */}
+        <VoteCard key={account} election={data} />
         <ResultsCard election={data} />
       </div>
 
