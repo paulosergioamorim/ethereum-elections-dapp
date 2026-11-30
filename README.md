@@ -57,3 +57,7 @@ O frontend é publicado no GitHub Pages a cada push na `main` (`.github/workflow
 ## Commits
 
 O hook de pre-commit (husky) roda `fallow audit` e os testes dos pacotes afetados. Para pular uma vez: `git commit --no-verify`.
+
+## Licença
+
+[MIT](LICENSE).

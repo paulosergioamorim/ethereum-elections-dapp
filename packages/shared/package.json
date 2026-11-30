@@ -1,6 +1,7 @@
 {
   "name": "@elections/shared",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "Cripto do voto compartilhada entre os testes do Hardhat e o frontend: identidade, cédula, grupo e tlock",
   "type": "module",

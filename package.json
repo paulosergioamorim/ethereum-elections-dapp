@@ -1,6 +1,7 @@
 {
   "name": "ethereum_elections_dapp",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.23.0",
