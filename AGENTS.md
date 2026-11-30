@@ -34,3 +34,8 @@ runs `fallow audit`, then `scripts/precommit.mjs`, which runs `pnpm --filter <pk
 package with staged files and for the packages that depend on them (a change in `shared` also runs
 frontend and contracts). Per package: contracts `hardhat test`; shared and frontend `tsc --noEmit` and
 `vitest run`. Offline, or to skip once: `git commit --no-verify`.
+
+## Commits
+
+Never add `Co-Authored-By` (or any other attribution line for Claude/agents) to commit messages or
+pull request descriptions. The author is the repository owner only.
